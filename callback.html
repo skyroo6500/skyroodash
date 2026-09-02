@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyroo Dashboard — OAuth Callback</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --bg-2: #0d1729;
+        --panel: rgba(18, 27, 41, 0.9);
+        --line: rgba(148, 163, 184, 0.16);
+        --text: #ebf2ff;
+        --muted: #a8b7d1;
+        --purple: #7c5cff;
+        --cyan: #47d7ff;
+        --green: #33d17a;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Inter, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(124, 92, 255, 0.22), transparent 32%),
+          linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+      }
+
+      .card {
+        width: min(760px, calc(100% - 24px));
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: rgba(12, 18, 28, 0.92);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+        padding: 28px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        letter-spacing: 0.14em;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        letter-spacing: -0.06em;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0 18px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(51, 209, 122, 0.12);
+        border: 1px solid rgba(51, 209, 122, 0.24);
+        color: #bfead8;
+        font-weight: 700;
+        font-size: 0.74rem;
+      }
+
+      .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 12px var(--green);
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .result {
+        margin-top: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255,255,255,0.02);
+        padding: 16px 18px;
+      }
+
+      .result strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, monospace;
+        background: rgba(124, 92, 255, 0.12);
+        border: 1px solid rgba(124, 92, 255, 0.2);
+        border-radius: 8px;
+        padding: 4px 7px;
+        color: #e0d6ff;
+      }
+
+      .actions {
+        margin-top: 22px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font-weight: 800;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+
+      .primary {
+        background: linear-gradient(135deg, var(--purple), var(--cyan));
+        color: white;
+      }
+
+      .secondary {
+        background: rgba(255,255,255,0.02);
+        border-color: var(--line);
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="eyebrow">Discord OAuth</div>
+      <h1>Authorization complete</h1>
+      <div class="status"><span class="pulse"></span> Authorized</div>
+
+      <p>
+        The app redirected back to Skyroo after successful Discord login. This page is the callback target for the OAuth flow and is ready to be used as your GitHub Pages redirect URL.
+      </p>
+
+      <div class="result">
+        <strong>Callback values</strong>
+        <div id="callbackSummary">Checking URL parameters…</div>
+      </div>
+
+      <div class="actions">
+        <a href="/" class="btn primary">Back to homepage</a>
+        <a href="https://discord.com/developers/applications" class="btn secondary" target="_blank" rel="noreferrer">Open Discord Developer Portal</a>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const state = params.get('state');
+      const error = params.get('error');
+
+      const summary = document.getElementById('callbackSummary');
+
+      if (error) {
+        summary.innerHTML = `Error: <code>${error}</code>`;
+      } else if (code) {
+        summary.innerHTML = `Authorization code received: <code>${code}</code><br>State: <code>${state || 'not provided'}</code>`;
+      } else {
+        summary.textContent = 'No code received yet. This page is ready for the redirect from Discord.';
+      }
+    </script>
+  </body>
+</html>
