@@ -533,9 +533,9 @@
     </div>
 
     <script>
-      const DISCORD_CLIENT_ID = 'YOUR_DISCORD_CLIENT_ID';
+      const DISCORD_CLIENT_ID = '1544611554576703488';
       const REDIRECT_URI = 'https://skyroo6500.github.io/skyroodash/callback.html';
-      const DISCORD_AUTH_URL = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=${encodeURIComponent('identify guilds')}`;
+      const DISCORD_AUTH_URL = 'https://discord.com/oauth2/authorize?client_id=1544611554576703488&response_type=code&redirect_uri=https%3A%2F%2Fskyroo6500.github.io%2Fskyroodash%2Fcallback.html&scope=identify+guilds+email+connections+guilds.members.read';
 
       const loginLinks = document.querySelectorAll('#discordLogin, #discordLoginBottom');
       loginLinks.forEach((link) => {
