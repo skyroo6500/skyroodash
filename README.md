@@ -11,3 +11,6 @@ it's **NOT** done!
 # Is it made by Human or AI?
 It's made of course by real human.
 Not some ai garbage.
+
+# Used Languages?
+Mostly HTML but also probably PHP 
